@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff6e5">
+<title>그림아 움직여라</title>
+<link rel="icon" href="./icon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+  <script type="module" crossorigin src="./assets/index-Bg-3BwF8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-By8PbC4V.css">
+</head>
+<body>
+<section id="home" class="screen">
+  <h1>그림아 움직여라</h1>
+  <p class="lead">내가 그린 캐릭터가 3D로 살아나요.</p>
+  <label class="btn primary">사진 찍기<input id="camera" type="file" accept="image/*" capture="environment"></label>
+  <label class="btn">사진 고르기<input id="file" type="file" accept="image/*"></label>
+  <button class="btn" id="goDraw">화면에 그리기</button>
+  <button class="link" id="sample">예시 그림으로 해보기</button>
+  <ul class="tips">
+    <li>흰 종이에 진한 선으로, 팔다리를 벌린 정면 모습을 그려 주세요.</li>
+    <li>종이가 화면을 가득 채우게 찍어 주세요.</li>
+    <li>그림은 이 기기 안에서만 처리되고 어디로도 보내지 않아요.</li>
+  </ul>
+</section>
+
+<section id="draw" class="screen" hidden>
+  <header><button class="link back">처음으로</button><h2>캐릭터 그리기</h2></header>
+  <div class="stage"><canvas id="pad" width="720" height="900"></canvas></div>
+  <div class="colors" id="colors" role="group" aria-label="색"></div>
+  <div class="row">
+    <label class="slider">굵기 <input id="pen" type="range" min="6" max="70" value="12"></label>
+    <button class="btn small" id="undo">되돌리기</button>
+    <button class="btn small" id="clear">지우기</button>
+  </div>
+  <button class="btn primary" id="drawDone">다 그렸어요</button>
+</section>
+
+<section id="cute" class="screen" hidden>
+  <header><button class="link back">처음으로</button><h2>귀엽게 바꾸기</h2></header>
+  <p class="hint" id="cuteHint"></p>
+  <div class="pair">
+    <figure><div class="stage"><canvas id="faceMarks"></canvas></div><figcaption>원래 그림</figcaption></figure>
+    <figure><div class="stage"><canvas id="cuteView"></canvas></div><figcaption>귀여운 그림</figcaption></figure>
+  </div>
+  <label class="slider">머리 크게 <input id="cuteHead" type="range" min="0" max="1" step="0.05" value="0.4"></label>
+  <label class="slider">눈 크게 <input id="cuteEyes" type="range" min="0" max="1" step="0.05" value="0.4"></label>
+  <label class="slider">둥글게 <input id="cuteRound" type="range" min="0" max="1" step="0.05" value="0.4"></label>
+  <label class="check"><input id="bust" type="checkbox"> 상반신만 있는 그림이에요</label>
+  <button class="btn primary" id="cuteDone">이 모습으로 하기</button>
+</section>
+
+<section id="edit" class="screen" hidden>
+  <header><button class="link back">처음으로</button><button class="link" id="backCute">다시 귀엽게</button><h2>관절 맞추기</h2></header>
+  <p class="hint" id="editHint">동그라미를 끌어서 머리, 팔꿈치, 무릎 자리에 맞춰 주세요.</p>
+  <div class="stage"><canvas id="joints"></canvas></div>
+  <label class="slider">연한 선 찾기 <input id="sensitivity" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+  <label class="slider">끊긴 선 잇기 <input id="gap" type="range" min="1" max="16" step="1" value="4"></label>
+  <button class="btn primary" id="make">3D로 만들기</button>
+</section>
+
+<section id="play" class="screen" hidden>
+  <canvas id="view"></canvas>
+  <header><button class="link back">처음으로</button><button class="link" id="again">관절 다시 맞추기</button></header>
+  <div class="panel">
+    <div class="moves" id="moves" role="group" aria-label="동작"></div>
+    <label class="slider">통통하게 <input id="puff" type="range" min="0.2" max="1.3" step="0.05" value="0.75"></label>
+    <div class="row">
+      <button class="btn small" id="backside">뒷면: 색만</button>
+      <button class="btn small" id="saveGlb">3D 저장 (GLB)</button>
+      <button class="btn small" id="saveSvg">그림 저장 (SVG)</button>
+    </div>
+  </div>
+</section>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
