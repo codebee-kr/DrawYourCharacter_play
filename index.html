@@ -9,6 +9,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
   <script type="module" crossorigin src="./assets/index-Bg-3BwF8.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-By8PbC4V.css">
+  <link rel="stylesheet" href="./templates.css">
 </head>
 <body>
 <section id="home" class="screen">
@@ -16,6 +17,7 @@
   <p class="lead">내가 그린 캐릭터가 3D로 살아나요.</p>
   <label class="btn primary">사진 찍기<input id="camera" type="file" accept="image/*" capture="environment"></label>
   <label class="btn">사진 고르기<input id="file" type="file" accept="image/*"></label>
+  <button class="btn" id="goTemplates">밑그림 색칠하기 (20종)</button>
   <button class="btn" id="goDraw">화면에 그리기</button>
   <button class="link" id="sample">예시 그림으로 해보기</button>
   <ul class="tips">
@@ -23,6 +25,29 @@
     <li>종이가 화면을 가득 채우게 찍어 주세요.</li>
     <li>그림은 이 기기 안에서만 처리되고 어디로도 보내지 않아요.</li>
   </ul>
+</section>
+
+<section id="templates" class="screen" hidden>
+  <header><button class="link" id="templatesBack">처음으로</button><h2>밑그림 고르기</h2></header>
+  <p class="hint">흰 종이에 검은 테두리로 그린 밑그림 20종이에요. 하나를 골라 색칠하면 3D 캐릭터가 되어 사이버 세상에서 놀 수 있어요. 종이에 인쇄해 색칠한 뒤 사진으로 찍어 올려도 돼요.</p>
+  <button class="btn" id="printTemplates">20종 종이로 인쇄하기</button>
+  <div class="template-grid" id="templateGrid"></div>
+</section>
+
+<section id="coloring" class="screen" hidden>
+  <header><button class="link" id="colorBack">밑그림 다시 고르기</button><h2 id="colorTitle">색칠하기</h2></header>
+  <div class="stage"><canvas id="colorPad" width="720" height="900"></canvas></div>
+  <div class="color-palette" id="colorPalette" role="group" aria-label="색"></div>
+  <div class="row">
+    <button class="btn small" id="toolFill" aria-pressed="true">채우기</button>
+    <button class="btn small" id="toolBrush" aria-pressed="false">붓</button>
+    <label class="slider">붓 굵기 <input id="colorPen" type="range" min="6" max="70" value="24"></label>
+  </div>
+  <div class="row">
+    <button class="btn small" id="colorUndo">되돌리기</button>
+    <button class="btn small" id="colorClear">처음부터</button>
+  </div>
+  <button class="btn primary" id="colorDone">다 칠했어요 — 3D로 만들기</button>
 </section>
 
 <section id="draw" class="screen" hidden>
@@ -74,5 +99,7 @@
   </div>
 </section>
 <div id="toast" role="status" hidden></div>
+<div id="printArea" aria-hidden="true"></div>
+<script type="module" src="./templates.js"></script>
 </body>
 </html>

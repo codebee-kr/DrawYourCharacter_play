@@ -1,5 +1,5 @@
 // 한 번 열어 두면 인터넷 없이도 실행되게 앱 파일을 기기에 저장한다.
-const CACHE = 'dyc-v1';
+const CACHE = 'dyc-v2';
 
 async function refresh() {
   const cache = await caches.open(CACHE);

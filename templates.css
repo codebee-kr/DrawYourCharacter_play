@@ -1,0 +1,73 @@
+/* 밑그림 고르기 · 색칠하기 화면 */
+#templates .hint { margin-bottom: 2px; }
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 12px;
+}
+.template-card { display: grid; gap: 6px; }
+.template-pick {
+  font: inherit;
+  cursor: pointer;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+}
+.template-pick:active { transform: translateY(1px); }
+.template-paper {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: block;
+  overflow: hidden;
+}
+.template-paper svg { display: block; width: 100%; height: auto; }
+.template-name { font-weight: 700; }
+.template-save {
+  font: inherit;
+  font-size: .88rem;
+  cursor: pointer;
+  background: none;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  min-height: 38px;
+  color: var(--ink);
+}
+
+#coloring { height: 100dvh; }
+#colorPad { cursor: pointer; }
+.color-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: space-between;
+}
+.color-palette button {
+  cursor: pointer;
+  border: 2px solid #0003;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+.color-palette button[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--ink);
+}
+
+/* 종이 인쇄: 흰 종이 한 장에 밑그림 하나, 검은 테두리만 */
+#printArea { display: none; }
+@media print {
+  body { background: #fff; }
+  body > *:not(#printArea) { display: none !important; }
+  #printArea { display: block; }
+  .print-page {
+    page-break-after: always;
+    text-align: center;
+    padding: 6mm 10mm;
+  }
+  .print-paper svg { height: 228mm; width: auto; max-width: 100%; }
+  .print-page p { font: 13pt sans-serif; color: #333; margin: 4mm 0 0; }
+}
